@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procrastination Punisher 🔥 - Study Focus App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header with coins -->
+        <div class="header">
+            <h1>⚡ PROCRASTINATION PUNISHER</h1>
+            <div class="coin-display">
+                <span class="coin-icon">🪙</span>
+                <span id="coinCount">0</span> Discipline Coins
+            </div>
+        </div>
+
+        <!-- Main Study Setup Section -->
+        <div class="setup-section" id="setupSection">
+            <h2>📚 Ready to Study?</h2>
+            <p class="subtitle">Set your goal. If you get distracted... you'll regret it. 😈</p>
+            
+            <div class="form-group">
+                <label>📖 What are you studying?</label>
+                <input type="text" id="subjectInput" placeholder="e.g., JavaScript, History, Biology" class="input-field">
+            </div>
+            
+            <div class="form-group">
+                <label>⏱️ How many minutes?</label>
+                <input type="number" id="minutesInput" min="5" max="180" value="25" class="input-field">
+            </div>
+            
+            <div class="form-group">
+                <label>🎯 Difficulty Level (more coins for harder goals!)</label>
+                <select id="difficultySelect" class="input-field">
+                    <option value="easy">Easy 😌 (1x coins)</option>
+                    <option value="medium">Medium 🤔 (2x coins)</option>
+                    <option value="hard">Hard 🔥 (3x coins)</option>
+                    <option value="insane">Insane 💀 (5x coins - no breaks!)</option>
+                </select>
+            </div>
+            
+            <button id="startBtn" class="start-btn">🚀 START STUDY SESSION</button>
+        </div>
+
+        <!-- Active Study Session Section (hidden initially) -->
+        <div class="study-section" id="studySection" style="display: none;">
+            <div class="study-header">
+                <div class="subject-badge" id="subjectBadge">Studying: -</div>
+                <div class="multiplier-badge" id="multiplierBadge">Coins x1</div>
+            </div>
+            
+            <!-- Timer Display -->
+            <div class="timer-container">
+                <div class="timer-circle">
+                    <div class="timer-progress" id="timerProgress"></div>
+                    <div class="timer-text">
+                        <span id="minutesDisplay">25</span>:<span id="secondsDisplay">00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Focus Status -->
+            <div class="focus-status" id="focusStatus">
+                🟢 Focus Mode: ACTIVE
+            </div>
+            
+            <!-- Roast Message Area (where shame happens) -->
+            <div class="roast-area" id="roastArea">
+                <div class="roast-message" id="roastMessage">
+                    💪 Stay focused! You've got this!
+                </div>
+            </div>
+            
+            <!-- Warning Counter -->
+            <div class="warning-counter">
+                ⚠️ Distractions: <span id="warningCount">0</span> / 3 (3 = session failed)
+            </div>
+            
+            <button id="cancelBtn" class="cancel-btn">❌ Cancel Session (No coins)</button>
+        </div>
+
+        <!-- Results Section (hidden initially) -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="result-card">
+                <div class="result-emoji" id="resultEmoji">🏆</div>
+                <h2 id="resultTitle">SESSION COMPLETE!</h2>
+                <p id="resultMessage">You earned 50 discipline coins!</p>
+                <div class="coins-earned" id="coinsEarned">+50 🪙</div>
+                <button id="newSessionBtn" class="new-session-btn">📚 Start New Session</button>
+            </div>
+        </div>
+
+        <!-- Achievement Section -->
+        <div class="achievements-section">
+            <h3>🏅 Your Achievements</h3>
+            <div class="achievements-list" id="achievementsList">
+                <div class="achievement locked">🔥 First Session - Complete 1 study session</div>
+                <div class="achievement locked">⭐ 5 Streak - Complete 5 sessions without failing</div>
+                <div class="achievement locked">💀 Insane Mode - Complete an Insane difficulty session</div>
+                <div class="achievement locked">🎯 Perfect Focus - 0 distractions in a session</div>
+            </div>
+        </div>
+        
+        <!-- Distraction History -->
+        <div class="history-section">
+            <h3>📜 Distraction History (Your Shame Log)</h3>
+            <div id="historyList" class="history-list">
+                <div class="empty-history">No distractions yet. Keep it up! 🎉</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
